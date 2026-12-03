@@ -89,7 +89,7 @@ at:{name:'Komma før at',card:'<p>Komma før <b>at</b>, når <i>at</i> starter e
 men:{name:'Komma før men',card:'<p>Altid komma før <b>men</b> mellem to sætninger.</p><p class="ex">Jeg ville gerne med, men jeg havde ikke tid.</p>'},
 og:{name:'Komma før og',card:'<p>Komma før <b>og</b> kun, når der er en hovedsætning på begge sider.</p><p><b>Testen:</b> Kan delen før <i>og</i> stå alene? Kan delen efter <i>og</i> stå alene? To gange ja = komma.</p><p class="ex">Det er blevet dejligt vejr, og solen skinner hele dagen.</p><p class="ex">Søren kan godt lide ost og spegepølse.</p>'},
 bind:{name:'Fordi, så, da',card:'<p>Komma før bindeordene <b>fordi</b>, <b>så</b> og <b>da</b>.</p><p class="ex">Vi tog jakker på, fordi det var koldt.</p><p class="ex">Det regnede, så vi blev inde.</p><p class="ex">Vi gik hjem, da filmen var slut.</p><p>Står <i>da</i>- eller <i>fordi</i>-sætningen først, sætter du komma efter den.</p><p class="ex">Da filmen var slut, gik vi hjem.</p>'},
-egennavne:{name:'Egennavne',card:'<p>Fornavn, mellemnavn og efternavn med stort.</p><p class="ex">Søren Peter Nielsen</p><p>Alle hovedord i vejnavnet med stort – også Vej, Gade og Allé.</p><p class="ex">Holger Danskes Vej</p>'}
+egennavne:{name:'Egennavne',card:'<p>Fornavn, mellemnavn og efternavn med stort.</p><p class="ex">Søren Peter Nielsen</p><p>Alle ord i vejnavnet med stort – også Vej, Gade og Allé. Dog ikke småord som i, ved og over.</p><p class="ex">Holger Danskes Vej</p>'}
 };
 const ORDER=['punktum','at','men','og','bind','egennavne'];
 const LEVELS=[...ORDER.map((r,i)=>({r,t:`Bane ${i+1} · ${RULES[r].name}`})),{r:'mix',t:'Finale · Prøvebanen'}];
@@ -138,9 +138,9 @@ S('Jeg blev glad da jeg så karakteren.',3,'Komma før da. Fælde: »så« er he
 M('Hvilken er rigtig?',['Vi gik ud, da det holdt op med at regne.','Vi gik ud da, det holdt op med at regne.','Vi gik, ud da det holdt op med at regne.'],'Kommaet står lige før da.')],
 egennavne:[
 M('Hvilket navn er skrevet rigtigt?',['Anna Marie Holm','Anna marie Holm','anna Marie holm'],'Fornavn, mellemnavn og efternavn med stort.'),
-M('Hvilken adresse er rigtig?',['Holger Danskes Vej 4','Holger danskes vej 4','holger Danskes vej 4'],'Alle hovedord i vejnavnet med stort – også Vej.'),
-M('Hvilke ord i »Holger Danskes Vej« skal have stort?',['Alle tre ord','Kun det første ord','Kun det sidste ord'],'Alle tre: Holger Danskes Vej. Hovedordene i et vejnavn skrives med stort.'),
-M('Hvilken er rigtig?',['Jeg bor på Lille Strandvej.','Jeg bor på lille Strandvej.','Jeg bor på Lille strandvej.'],'Alle hovedord i vejnavnet med stort.'),
+M('Hvilken adresse er rigtig?',['Holger Danskes Vej 4','Holger danskes vej 4','holger Danskes vej 4'],'Alle ord i vejnavnet med stort – også Vej.'),
+M('Hvilke ord i »Holger Danskes Vej« skal have stort?',['Alle tre ord','Kun det første ord','Kun det sidste ord'],'Alle tre: Holger Danskes Vej. Ordene i et vejnavn skrives med stort.'),
+M('Hvilken er rigtig?',['Jeg bor på Lille Strandvej.','Jeg bor på lille Strandvej.','Jeg bor på Lille strandvej.'],'Alle ord i vejnavnet med stort.'),
 M('Hvilke dele af dit navn skal have stort?',['Fornavn, mellemnavn og efternavn','Kun fornavn','Kun fornavn og efternavn'],'Alle dele af navnet: Søren Peter Nielsen.'),
 M('Hvilken sætning er rigtig?',['Min bror Oliver Emil bor på Nørre Allé.','Min bror oliver emil bor på nørre allé.','Min Bror Oliver Emil bor på Nørre allé.'],'Navn og vejnavn med stort – men ikke almindelige ord som »bror«.')]
 };
