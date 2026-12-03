@@ -84,12 +84,12 @@ const cv=$('#game'),ctx=cv.getContext('2d'),W=960,H=540;
 let dpr=1;const fit=()=>{dpr=Math.min(window.devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
 
 const RULES={
-punktum:{name:'Punktum',card:'<p>En <b>helsætning</b> = en hovedsætning + eventuelle ledsætninger. Når den er færdig, sætter du <b>punktum</b>. Efter punktum kommer <b>stort bogstav</b>.</p><p class="ex">Jeg blev hjemme, fordi jeg var syg.</p>'},
-at:{name:'Komma før at',card:'<p>Komma før <b>at</b>, når <i>at</i> starter en ny sætning.</p><p class="ex">Jeg ved, at du har ret.</p><p><b>Pas på:</b> at + navneform (at spise, at spille) = intet komma.</p><p class="ex">Det er sjovt at spille håndbold.</p>'},
+punktum:{name:'Punktum',card:'<p>En <b>helsætning</b> = en eller flere hovedsætninger + eventuelle ledsætninger. Når den er færdig, sætter du <b>punktum</b>. Efter punktum, der afslutter en helsætning, kommer <b>stort bogstav</b>.</p><p class="ex">Jeg blev hjemme, fordi jeg var syg.</p>'},
+at:{name:'Komma før at',card:'<p>Komma før <b>at</b>, når <i>at</i> starter en ny sætning.</p><p>Spillet bruger <b>startkomma</b>: komma foran ledsætninger.</p><p class="ex">Jeg ved, at du har ret.</p><p><b>Pas på:</b> at + navneform (at spise, at spille) = intet komma.</p><p class="ex">Det er sjovt at spille håndbold.</p>'},
 men:{name:'Komma før men',card:'<p>Altid komma før <b>men</b> mellem to sætninger.</p><p class="ex">Jeg ville gerne med, men jeg havde ikke tid.</p>'},
 og:{name:'Komma før og',card:'<p>Komma før <b>og</b> kun, når der er en hovedsætning på begge sider.</p><p><b>Testen:</b> Kan delen før <i>og</i> stå alene? Kan delen efter <i>og</i> stå alene? To gange ja = komma.</p><p class="ex">Det er blevet dejligt vejr, og solen skinner hele dagen.</p><p class="ex">Søren kan godt lide ost og spegepølse.</p>'},
-bind:{name:'Fordi, så, da',card:'<p>Komma før bindeordene <b>fordi</b>, <b>så</b> og <b>da</b>.</p><p class="ex">Vi tog jakker på, fordi det var koldt.</p><p class="ex">Det regnede, så vi blev inde.</p><p class="ex">Vi gik hjem, da filmen var slut.</p>'},
-egennavne:{name:'Egennavne',card:'<p>Fornavn, mellemnavn og efternavn med stort.</p><p class="ex">Søren Peter Nielsen</p><p>Alle dele af vejnavnet med stort.</p><p class="ex">Holger Danskes Vej</p>'}
+bind:{name:'Fordi, så, da',card:'<p>Komma før bindeordene <b>fordi</b>, <b>så</b> og <b>da</b>.</p><p class="ex">Vi tog jakker på, fordi det var koldt.</p><p class="ex">Det regnede, så vi blev inde.</p><p class="ex">Vi gik hjem, da filmen var slut.</p><p>Står <i>da</i>- eller <i>fordi</i>-sætningen først, sætter du komma efter den.</p><p class="ex">Da filmen var slut, gik vi hjem.</p>'},
+egennavne:{name:'Egennavne',card:'<p>Fornavn, mellemnavn og efternavn med stort.</p><p class="ex">Søren Peter Nielsen</p><p>Alle hovedord i vejnavnet med stort – også Vej, Gade og Allé.</p><p class="ex">Holger Danskes Vej</p>'}
 };
 const ORDER=['punktum','at','men','og','bind','egennavne'];
 const LEVELS=[...ORDER.map((r,i)=>({r,t:`Bane ${i+1} · ${RULES[r].name}`})),{r:'mix',t:'Finale · Prøvebanen'}];
@@ -100,11 +100,11 @@ const QB={
 punktum:[
 S('Vi gik i biografen filmen var lang.',4,'To helsætninger: »Vi gik i biografen« og »Filmen var lang«. Punktum efter den første – og stort F.','.'),
 S('Jeg pakkede min taske bussen kom klokken otte.',4,'»Bussen kom klokken otte« er en ny helsætning. Punktum og stort B.','.'),
-S('Klokken ringede alle løb ud i frikvarter.',2,'»Klokken ringede« kan stå alene. Punktum – og stort A.','.'),
+S('Klokken ringede alle løb ud i frikvarteret.',2,'»Klokken ringede« kan stå alene. Punktum – og stort A.','.'),
 M('Hvad skal der stå efter et punktum?',['Stort bogstav','Lille bogstav','Et komma'],'Efter punktum starter en ny helsætning – med stort bogstav.'),
-M('Hvad er en helsætning?',['En hovedsætning + eventuelle ledsætninger','Kun en ledsætning','Alle ord mellem to kommaer'],'Helsætningen går fra stort bogstav til punktum.'),
+M('Hvad er en helsætning?',['En eller flere hovedsætninger + eventuelle ledsætninger','Kun en ledsætning','Alle ord mellem to kommaer'],'Helsætningen går fra stort bogstav til punktum.'),
 M('Hvilken er rigtig?',['Det regnede hele dagen. Vi blev inde.','Det regnede hele dagen. vi blev inde.','Det regnede hele dagen vi blev inde.'],'To helsætninger: punktum imellem og stort V.'),
-M('Hvor mange punktummer skal der være? »min hund hedder Bobby han elsker at løbe«',['2','1','3'],'Min hund hedder Bobby. Han elsker at løbe. To helsætninger = to punktummer.')],
+M('Hvor mange helsætninger er der? »min hund hedder Bobby han elsker at løbe«',['2','1','3'],'Min hund hedder Bobby. Han elsker at løbe. To helsætninger = to punktummer.')],
 at:[
 S('Jeg tror at vi vinder.',2,'»at vi vinder« er en ny sætning. Komma før at.'),
 S('Det er svært at stå på ski.',-1,'at + navneform (at stå) = intet komma.'),
@@ -122,10 +122,10 @@ M('Hvilken er rigtig?',['Jeg har læst bogen, men jeg kan ikke huske slutningen.
 M('Hvor står kommaet ved men?',['Lige før men','Lige efter men','Der er aldrig komma ved men'],'Komma før men: »…, men …«.')],
 og:[
 S('Hunden gøede og katten løb væk.',2,'»Hunden gøede« og »katten løb væk« kan begge stå alene. To gange ja = komma.'),
-S('Vi købte mælk og brød.',-1,'»brød« kan ikke stå alene. og binder bare to ting sammen = intet komma.'),
+S('Vi købte mælk og brød.',-1,'»brød« kan ikke stå alene. Ordet »og« binder bare to ting sammen = intet komma.'),
 S('Jeg spiste morgenmad og cyklede i skole.',-1,'»cyklede i skole« kan ikke stå alene – der mangler et grundled. Intet komma.'),
 S('Det tordnede og lyset gik ud.',2,'»Det tordnede« og »lyset gik ud« kan begge stå alene. Komma.'),
-S('Mathias og Ida spiller guitar.',-1,'og binder to navne sammen = intet komma.'),
+S('Mathias og Ida spiller guitar.',-1,'Ordet »og« binder to navne sammen = intet komma.'),
 S('Min far laver mad og min mor dækker bord.',4,'To hovedsætninger: »Min far laver mad« / »min mor dækker bord«. Komma.'),
 M('Hvad er testen for komma før og?',['Kan delen før og delen efter og begge stå alene? Så komma.','Der er altid komma før og.','Der er komma, hvis sætningen er lang.'],'Hovedsætning + hovedsætning = komma. Ellers binder og bare tingene sammen.')],
 bind:[
@@ -138,9 +138,9 @@ S('Jeg blev glad da jeg så karakteren.',3,'Komma før da. Fælde: »så« er he
 M('Hvilken er rigtig?',['Vi gik ud, da det holdt op med at regne.','Vi gik ud da, det holdt op med at regne.','Vi gik, ud da det holdt op med at regne.'],'Kommaet står lige før da.')],
 egennavne:[
 M('Hvilket navn er skrevet rigtigt?',['Anna Marie Holm','Anna marie Holm','anna Marie holm'],'Fornavn, mellemnavn og efternavn med stort.'),
-M('Hvilken adresse er rigtig?',['Holger Danskes Vej 4','Holger danskes vej 4','holger Danskes vej 4'],'Alle dele af vejnavnet med stort.'),
-M('Hvilke dele af et vejnavn skal have stort?',['Alle dele','Kun det første ord','Kun det sidste ord'],'Alle dele: Holger Danskes Vej.'),
-M('Hvilken er rigtig?',['Jeg bor på Lille Strandvej.','Jeg bor på lille Strandvej.','Jeg bor på Lille strandvej.'],'Alle dele af vejnavnet med stort.'),
+M('Hvilken adresse er rigtig?',['Holger Danskes Vej 4','Holger danskes vej 4','holger Danskes vej 4'],'Alle hovedord i vejnavnet med stort – også Vej.'),
+M('Hvilke ord i »Holger Danskes Vej« skal have stort?',['Alle tre ord','Kun det første ord','Kun det sidste ord'],'Alle tre: Holger Danskes Vej. Hovedordene i et vejnavn skrives med stort.'),
+M('Hvilken er rigtig?',['Jeg bor på Lille Strandvej.','Jeg bor på lille Strandvej.','Jeg bor på Lille strandvej.'],'Alle hovedord i vejnavnet med stort.'),
 M('Hvilke dele af dit navn skal have stort?',['Fornavn, mellemnavn og efternavn','Kun fornavn','Kun fornavn og efternavn'],'Alle dele af navnet: Søren Peter Nielsen.'),
 M('Hvilken sætning er rigtig?',['Min bror Oliver Emil bor på Nørre Allé.','Min bror oliver emil bor på nørre allé.','Min Bror Oliver Emil bor på Nørre allé.'],'Navn og vejnavn med stort – men ikke almindelige ord som »bror«.')]
 };
@@ -191,7 +191,7 @@ const hide=()=>$('#ov').classList.remove('on');
 const hud=()=>{$('#hl').textContent=lv?LEVELS[li].t:'Klar?';$('#hh').textContent='♥'.repeat(Math.max(hearts,0))+'♡'.repeat(5-Math.max(hearts,0));$('#hn').textContent=lv?`Sedler ${lv.notes.filter(n=>n.done).length}/${lv.notes.length}`:'';$('#hs').textContent=score+' point'};
 
 function startScreen(){state='start';lv=build(0);
-  show(`<span class="tag">8. klasse · tegnsætning</span><h2>Kommahop</h2><p>Løb gennem skrivehæftet som et lille komma. Hop på de <b>gule sedler</b>, og svar på spørgsmålet. Hop på <b>fejlormene</b>, eller undgå dem. Porten for enden åbner, når alle sedler er løst.</p><div class="btns"><button class="b" id="go">Start fra bane 1</button></div><p style="margin:16px 0 0;font-weight:700">Eller vælg en bane:</p><div class="lvls">${LEVELS.map((L,i)=>`<button class="b alt" data-l="${i}">${L.t}</button>`).join('')}</div>`);
+  show(`<span class="tag">8. klasse · tegnsætning</span><h2>Kommahop</h2><p>Løb gennem skrivehæftet som et lille komma. Hop på de <b>gule sedler</b>, og svar på spørgsmålet. Hop på <b>fejlormene</b>, eller undgå dem. Porten for enden åbner, når alle sedler er løst.</p><p>Spillet bruger <b>startkomma</b>: komma foran ledsætninger, fx foran <i>at</i>, <i>fordi</i> og <i>da</i>.</p><div class="btns"><button class="b" id="go">Start fra bane 1</button></div><p style="margin:16px 0 0;font-weight:700">Eller vælg en bane:</p><div class="lvls">${LEVELS.map((L,i)=>`<button class="b alt" data-l="${i}">${L.t}</button>`).join('')}</div>`);
   $('#go').onclick=()=>startLevel(0);$('#card').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));hud()}
 
 function startLevel(i){li=i;lv=build(i);hearts=5;scoreStart=score;Object.assign(P,{x:60,y:380,vx:0,vy:0,inv:0,jb:0});cam=0;state='intro';hud();
